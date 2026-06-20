@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Archived public information terminal of the Socialist Republic of Solis during the presidency of Christine.">
+  <title>SOLISNET // Socialist Republic of Solis // Archived Terminal</title>
+  <style>
+    :root {
+      --black: #050704;
+      --screen: #0b130d;
+      --screen-2: #101a12;
+      --green: #8fcf8b;
+      --green-dim: #4f7b50;
+      --amber: #e0b85c;
+      --red: #b32626;
+      --red-dark: #651515;
+      --paper: #d8d0af;
+      --line: #315638;
+      --white: #ece8d6;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: #11100d;
+      color: var(--green);
+      font-family: "Courier New", Courier, monospace;
+      line-height: 1.45;
+      letter-spacing: .02em;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: .18;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255,255,255,.035) 0,
+          rgba(255,255,255,.035) 1px,
+          rgba(0,0,0,.08) 2px,
+          rgba(0,0,0,.08) 4px
+        );
+      mix-blend-mode: screen;
+    }
+
+    a { color: inherit; }
+    button, a { font: inherit; }
+
+    .archive-ribbon {
+      background: var(--paper);
+      color: #1a1812;
+      border-bottom: 4px double #2c271b;
+      padding: 7px 16px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .archive-ribbon strong { color: var(--red-dark); }
+
+    .machine-frame {
+      width: min(1120px, calc(100% - 28px));
+      margin: 18px auto 30px;
+      background: #24231d;
+      border: 8px ridge #514e42;
+      box-shadow: 0 18px 45px rgba(0,0,0,.55);
+    }
+
+    .machine-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 14px;
+      background: #39372f;
+      color: #e2ddca;
+      border-bottom: 2px solid #171712;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .lamp {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      margin-right: 7px;
+      border-radius: 50%;
+      background: #77d06f;
+      box-shadow: 0 0 8px #77d06f;
+      vertical-align: middle;
+      animation: pulse 2.4s steps(2, end) infinite;
+    }
+
+    @keyframes pulse { 50% { opacity: .35; } }
+
+    .screen {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(80,145,82,.09), transparent 58%),
+        var(--screen);
+      border: 14px solid #161a15;
+      min-height: 680px;
+      text-shadow: 0 0 5px rgba(143,207,139,.32);
+    }
+
+    .screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.5) 100%);
+      z-index: 5;
+    }
+
+    .terminal-top {
+      position: relative;
+      z-index: 10;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+      background: #08100a;
+      font-size: 12px;
+    }
+
+    .system-path { color: var(--amber); }
+    .terminal-time { color: var(--green-dim); text-align: right; }
+
+    .masthead {
+      position: relative;
+      z-index: 10;
+      padding: 25px 22px 18px;
+      border-bottom: 2px solid var(--red);
+      background: #0a120c;
+      text-align: center;
+    }
+
+    .ascii-seal {
+      margin: 0 auto 10px;
+      color: var(--red);
+      font-weight: 700;
+      line-height: 1;
+      white-space: pre;
+      font-size: clamp(8px, 1.25vw, 13px);
+      text-shadow: 0 0 6px rgba(179,38,38,.4);
+    }
+
+    .masthead h1 {
+      margin: 0;
+      color: var(--white);
+      font-size: clamp(1.55rem, 4vw, 3rem);
+      line-height: 1.05;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .masthead p {
+      margin: 9px 0 0;
+      color: var(--amber);
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .status-row {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--line);
+      background: var(--screen-2);
+    }
+
+    .status-cell {
+      padding: 10px 12px;
+      border-right: 1px solid var(--line);
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .status-cell:last-child { border-right: 0; }
+    .status-cell b { display: block; color: var(--white); font-size: 13px; }
+
+    .terminal-grid {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      min-height: 610px;
+    }
+
+    .side-menu {
+      background: #08100a;
+      border-right: 1px solid var(--line);
+      padding: 18px 12px;
+    }
+
+    .menu-title {
+      color: var(--amber);
+      border-bottom: 1px dashed var(--green-dim);
+      margin-bottom: 10px;
+      padding-bottom: 7px;
+      font-size: 12px;
+    }
+
+    .menu-button {
+      width: 100%;
+      border: 0;
+      border-left: 3px solid transparent;
+      background: transparent;
+      color: var(--green);
+      text-align: left;
+      padding: 9px 9px;
+      cursor: pointer;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+
+    .menu-button:hover,
+    .menu-button.active {
+      background: var(--green);
+      color: #071008;
+      border-left-color: var(--red);
+      text-shadow: none;
+    }
+
+    .menu-note {
+      margin-top: 20px;
+      padding: 10px;
+      color: var(--green-dim);
+      border: 1px dashed var(--line);
+      font-size: 10px;
+      text-transform: uppercase;
+    }
+
+    .content {
+      padding: 22px;
+      min-width: 0;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; animation: terminalIn .18s steps(2, end); }
+
+    @keyframes terminalIn {
+      from { opacity: .1; transform: translateY(2px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .prompt {
+      color: var(--amber);
+      margin-bottom: 15px;
+      font-size: 12px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 9px;
+      height: 1em;
+      background: var(--green);
+      vertical-align: -2px;
+      animation: blink 1s steps(1) infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .panel h2 {
+      margin: 0 0 8px;
+      padding-bottom: 7px;
+      color: var(--white);
+      border-bottom: 1px dashed var(--green-dim);
+      text-transform: uppercase;
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      letter-spacing: .04em;
+    }
+
+    .panel h3 {
+      color: var(--amber);
+      margin: 24px 0 8px;
+      text-transform: uppercase;
+      font-size: 1rem;
+    }
+
+    .panel p { margin: 9px 0; max-width: 840px; }
+
+    .lead {
+      color: var(--white);
+      font-size: 1.03rem;
+    }
+
+    .red-box,
+    .amber-box,
+    .data-box {
+      margin: 18px 0;
+      padding: 14px;
+    }
+
+    .red-box {
+      border: 2px solid var(--red);
+      color: var(--white);
+      background: rgba(179,38,38,.09);
+    }
+
+    .amber-box {
+      border: 1px solid var(--amber);
+      color: var(--amber);
+      background: rgba(224,184,92,.06);
+    }
+
+    .data-box {
+      border: 1px solid var(--line);
+      background: #071009;
+    }
+
+    .data-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      margin: 16px 0;
+    }
+
+    .data-item {
+      background: #08100a;
+      padding: 12px;
+      min-height: 94px;
+    }
+
+    .data-item b {
+      display: block;
+      color: var(--white);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+
+    .document-list {
+      list-style: none;
+      padding: 0;
+      margin: 15px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .document-list li {
+      display: grid;
+      grid-template-columns: 95px 1fr;
+      gap: 12px;
+      padding: 9px 5px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+    }
+
+    .document-list code { color: var(--amber); }
+
+    .treaty-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 12px;
+    }
+
+    .treaty-table th,
+    .treaty-table td {
+      border: 1px solid var(--line);
+      padding: 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .treaty-table th {
+      color: var(--white);
+      background: #101a12;
+      text-transform: uppercase;
+    }
+
+    .quote {
+      padding: 15px 17px;
+      margin: 18px 0;
+      border-left: 5px solid var(--red);
+      color: var(--white);
+      background: rgba(255,255,255,.025);
+    }
+
+    .terminal-footer {
+      position: relative;
+      z-index: 10;
+      padding: 11px 14px;
+      background: #070c08;
+      border-top: 1px solid var(--line);
+      color: var(--green-dim);
+      font-size: 10px;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .keyboard-strip {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 5px;
+      padding: 12px 14px 15px;
+      background: #343229;
+      border-top: 3px solid #181812;
+    }
+
+    .key {
+      height: 19px;
+      border: 2px outset #77715f;
+      background: #5b5749;
+      box-shadow: inset 0 0 0 1px #2f2d27;
+    }
+
+    .archive-note {
+      width: min(1120px, calc(100% - 28px));
+      margin: 0 auto 34px;
+      background: var(--paper);
+      color: #1b1912;
+      border: 3px double #2e2a20;
+      padding: 14px 16px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .archive-note strong { color: var(--red-dark); }
+
+    @media (max-width: 780px) {
+      .machine-frame { width: calc(100% - 12px); margin-top: 6px; border-width: 4px; }
+      .screen { border-width: 7px; }
+      .terminal-grid { grid-template-columns: 1fr; }
+      .side-menu { border-right: 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+      .menu-title, .menu-note { grid-column: 1 / -1; }
+      .status-row { grid-template-columns: repeat(2, 1fr); }
+      .status-cell:nth-child(2) { border-right: 0; }
+      .status-cell:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .data-grid { grid-template-columns: 1fr; }
+      .document-list li { grid-template-columns: 1fr; gap: 2px; }
+      .terminal-footer { flex-direction: column; }
+      .terminal-top { grid-template-columns: 1fr; }
+      .terminal-time { text-align: left; }
+      .content { padding: 17px 14px 23px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="archive-ribbon">
+    <strong>Archived government network copy</strong> — recovered from SOLISNET public terminal records — original interface preserved
+  </div>
+
+  <main class="machine-frame" aria-label="Archived Solis government terminal">
+    <div class="machine-label">
+      <span><i class="lamp"></i>Public Information Terminal S-84</span>
+      <span>Property of the Ministry of Information</span>
+    </div>
+
+    <section class="screen">
+      <div class="terminal-top">
+        <div class="system-path">SYS&gt; SOLISNET / GOV / PUBLIC / MAIN</div>
+        <div class="terminal-time">ARCHIVE SNAPSHOT: 18 NOV 1988 // READ ONLY</div>
+      </div>
+
+      <header class="masthead">
+<pre class="ascii-seal" aria-label="Solis state emblem">
+                 .-***************-.
+             .-***      ★      ***-.
+           .**       ___|___       **.
+          **        /  /|\  \        **
+         **       _/__/ | \__\_       **
+         **      /  WHEAT & GEAR \      **
+          **      \___  |  ___/      **
+           '**.       \|/       .**'
+             '-***.   V   .***-'
+                 '*********'
+</pre>
+        <h1>Socialist Republic of Solis</h1>
+        <p>Official State Information Service · Government of President Christine</p>
+      </header>
+
+      <div class="status-row" aria-label="System information">
+        <div class="status-cell">Network<b>SOLISNET</b></div>
+        <div class="status-cell">Access<b>PUBLIC / LEVEL 0</b></div>
+        <div class="status-cell">Government<b>EXECUTIVE PRESIDENCY</b></div>
+        <div class="status-cell">System<b>ONLINE</b></div>
+      </div>
+
+      <div class="terminal-grid">
+        <nav class="side-menu" aria-label="Archive sections">
+          <div class="menu-title">SELECT FILE DIRECTORY</div>
+          <button class="menu-button active" data-panel="home">[01] Main Bulletin</button>
+          <button class="menu-button" data-panel="president">[02] President Christine</button>
+          <button class="menu-button" data-panel="state">[03] The Socialist State</button>
+          <button class="menu-button" data-panel="economy">[04] Production & Labor</button>
+          <button class="menu-button" data-panel="valoria">[05] Valorian Alliance</button>
+          <button class="menu-button" data-panel="services">[06] Citizen Services</button>
+          <button class="menu-button" data-panel="records">[07] State Records</button>
+          <div class="menu-note">Use directory keys to load preserved pages. External links and original network forms are unavailable in this archive.</div>
+        </nav>
+
+        <div class="content">
+          <section class="panel active" id="home">
+            <div class="prompt">C:\SOLIS\PUBLIC&gt; TYPE MAIN.BUL <span class="cursor"></span></div>
+            <h2>Central State Bulletin</h2>
+            <p class="lead">Welcome, citizen, to the public information terminal of the Socialist Republic of Solis.</p>
+            <div class="red-box">
+              OFFICIAL NOTICE: This network is maintained by the Ministry of Information for the distribution of decrees, production reports, civic guidance, foreign policy statements, and approved cultural material.
+            </div>
+            <p>Under President Christine, the republic declared its central priorities to be national industry, public works, labor organization, food security, education, and the defense of Solis sovereignty. State ministries coordinated planning through annual production directives and regional councils.</p>
+            <div class="data-grid">
+              <div class="data-item"><b>Current Executive</b>President Christine<br>Office of the Presidency</div>
+              <div class="data-item"><b>National Principle</b>Labor, order, solidarity, and public ownership</div>
+              <div class="data-item"><b>Primary Alliance</b>Feudal-Unionist Kingdom of Valoria</div>
+              <div class="data-item"><b>Terminal Revision</b>SOLISNET Public Release 4.2 / 1988</div>
+            </div>
+            <div class="amber-box">Citizens are advised that network access is informational only. Applications, ration inquiries, and labor registrations must be completed at the appropriate district office.</div>
+          </section>
+
+          <section class="panel" id="president">
+            <div class="prompt">C:\SOLIS\PUBLIC&gt; TYPE EXECUTIVE.DAT <span class="cursor"></span></div>
+            <h2>Office of President Christine</h2>
+            <p class="lead">President Christine served as the central executive authority of the Socialist Republic of Solis during the preserved period of this network.</p>
+            <p>The presidency directed national planning, foreign relations, defense coordination, and the appointment of senior ministers. State publications presented Christine as the guarantor of social stability and the principal organizer of the republic’s industrial program.</p>
+            <div class="quote">“The strength of Solis is not measured by private fortune, but by the security, work, and dignity of its people.”<br><br>— attributed to President Christine in a Ministry of Information address</div>
+            <h3>Executive Program</h3>
+            <ul>
+              <li>Expansion of state-controlled heavy industry and mining.</li>
+              <li>Construction of public housing and municipal utilities.</li>
+              <li>Central coordination of transport, agriculture, and food distribution.</li>
+              <li>Formal military and economic cooperation with Valoria.</li>
+              <li>Promotion of national unity through schools, unions, and civic organizations.</li>
+            </ul>
+          </section>
+
+          <section class="panel" id="state">
+            <div class="prompt">C:\SOLIS\PUBLIC&gt; RUN STATEINFO.EXE <span class="cursor"></span></div>
+            <h2>The Socialist State</h2>
+            <p>The Socialist Republic of Solis described itself as a workers’ republic organized through a strong presidency, national ministries, public enterprises, regional councils, and recognized labor organizations.</p>
+            <div class="data-grid">
+              <div class="data-item"><b>State Industry</b>Major mines, factories, transport lines, utilities, and strategic enterprises were operated under state direction.</div>
+              <div class="data-item"><b>Regional Councils</b>Local councils carried out national directives and reported district production and supply conditions.</div>
+              <div class="data-item"><b>Labor Organizations</b>Approved unions represented workers inside the planning system and organized workplace campaigns.</div>
+              <div class="data-item"><b>Public Provision</b>Housing, education, food distribution, and basic services were presented as obligations of the state.</div>
+            </div>
+            <p>Government broadcasts emphasized discipline and collective duty. Opposition to the socialist order was treated in official material as a threat to national reconstruction and the sovereignty of Solis.</p>
+          </section>
+
+          <section class="panel" id="economy">
+            <div class="prompt">C:\SOLIS\PUBLIC&gt; TYPE PLAN88.RPT <span class="cursor"></span></div>
+            <h2>Production & Labor Program</h2>
+            <p class="lead">The annual plan organized industrial output, mining, construction, transport, energy, agriculture, and public supply.</p>
+            <table class="treaty-table">
+              <thead><tr><th>Sector</th><th>State Priority</th><th>Public Description</th></tr></thead>
+              <tbody>
+                <tr><td>Mining</td><td>High</td><td>Expansion of strategic mineral extraction and railway access.</td></tr>
+                <tr><td>Energy</td><td>High</td><td>Continuous generation for factories, cities, and defense facilities.</td></tr>
+                <tr><td>Construction</td><td>Priority</td><td>Housing blocks, civic halls, roads, warehouses, and industrial works.</td></tr>
+                <tr><td>Agriculture</td><td>Essential</td><td>Coordinated harvest quotas, storage, and national food distribution.</td></tr>
+                <tr><td>Transport</td><td>Strategic</td><td>Rail, port, and road service linking production regions to cities.</td></tr>
+              </tbody>
+            </table>
+            <div class="red-box">WORKPLACE NOTICE: Production boards must display current targets, safety instructions, and weekly fulfillment reports.</div>
+          </section>
+
+          <section class="panel" id="valoria">
+            <div class="prompt">C:\SOLIS\PUBLIC&gt; TYPE VALORIA.ALL <span class="cursor"></span></div>
+            <h2>Alliance with Feudal-Unionist Valoria</h2>
+            <p class="lead">The Socialist Republic of Solis maintained a formal alliance with the Feudal-Unionist Kingdom of Valoria, the communist Valorian state of the period.</p>
+            <p>Though Valoria retained a royal and feudal political structure, its Unionist government adopted centralized economic control, collective mobilization, and a revolutionary state ideology. Solis officials portrayed the arrangement as proof that different historical systems could cooperate against shared enemies.</p>
+            <table class="treaty-table">
+              <thead><tr><th>Area</th><th>Official Cooperation</th></tr></thead>
+              <tbody>
+                <tr><td>Defense</td><td>Military coordination, border security, officer exchanges, and mutual assistance planning.</td></tr>
+                <tr><td>Industry</td><td>Trade in machinery, fuel, ore, manufactured goods, and technical knowledge.</td></tr>
+                <tr><td>Transport</td><td>Protected shipping routes, rail access, and shared logistical facilities.</td></tr>
+                <tr><td>Political Affairs</td><td>Joint statements supporting Unionist and socialist governments abroad.</td></tr>
+              </tbody>
+            </table>
+            <div class="amber-box">ARCHIVE CONTEXT: The Feudal-Unionist Valorian regime is widely condemned and looked down upon in the modern era. This preserved page reflects the language and political position of the Solis government at the time and does not represent a modern endorsement.</div>
+          </section>
+
+          <section class="panel" id="services">
+            <div class="prompt">C:\SOLIS\PUBLIC&gt; DIR SERVICES <span class="cursor"></span></div>
+            <h2>Citizen Services Directory</h2>
+            <ul class="document-list">
+              <li><code>SVC-01</code><span>District food and household ration office</span></li>
+              <li><code>SVC-02</code><span>State housing assignment and repair bureau</span></li>
+              <li><code>SVC-03</code><span>Employment placement and labor registration</span></li>
+              <li><code>SVC-04</code><span>Public school enrollment and technical education</span></li>
+              <li><code>SVC-05</code><span>Veterans, pensions, and family assistance</span></li>
+              <li><code>SVC-06</code><span>Rail permits, travel documents, and district transfers</span></li>
+            </ul>
+            <p>All requests require a valid citizen record, district authorization, and supporting workplace or household documentation. Processing times vary by region and category.</p>
+          </section>
+
+          <section class="panel" id="records">
+            <div class="prompt">C:\SOLIS\PUBLIC&gt; DIR ARCHIVE <span class="cursor"></span></div>
+            <h2>Preserved State Records</h2>
+            <ul class="document-list">
+              <li><code>CHR-1984</code><span>Presidential address on national reconstruction</span></li>
+              <li><code>LAB-1985</code><span>National labor organization directive</span></li>
+              <li><code>VAL-1986</code><span>Solis–Valoria declaration of friendship and cooperation</span></li>
+              <li><code>PLAN-1987</code><span>Industrial and agricultural planning summary</span></li>
+              <li><code>CIV-1988</code><span>Public services and district administration handbook</span></li>
+            </ul>
+            <div class="red-box">ARCHIVE ERROR 31: Original document scans were not recovered. Catalogue descriptions only.</div>
+          </section>
+        </div>
+      </div>
+
+      <footer class="terminal-footer">
+        <span>Ministry of Information · Socialist Republic of Solis · All terminal activity recorded</span>
+        <span>END OF PUBLIC DIRECTORY</span>
+      </footer>
+    </section>
+
+    <div class="keyboard-strip" aria-hidden="true">
+      <span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span>
+      <span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span>
+      <span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span>
+    </div>
+  </main>
+
+  <aside class="archive-note">
+    <strong>ARCHIVIST'S NOTE:</strong> This is a preserved copy of an in-universe Solis government computer service from the late 1980s. The primitive terminal layout, limited navigation, official propaganda language, and references to the Feudal-Unionist Valorian regime are retained to reflect the original period. No modern map or photographic material is included.
+  </aside>
+
+  <script>
+    const buttons = document.querySelectorAll('.menu-button');
+    const panels = document.querySelectorAll('.panel');
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const target = button.dataset.panel;
+        buttons.forEach((item) => item.classList.remove('active'));
+        panels.forEach((panel) => panel.classList.remove('active'));
+        button.classList.add('active');
+        document.getElementById(target).classList.add('active');
+        if (window.innerWidth < 780) {
+          document.querySelector('.content').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
